@@ -1,0 +1,35 @@
+{
+  "title": "Equitable total coloring with a sublinear additive term",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "license": "MIT",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "language": "eng",
+  "description": "<p>An equitable total coloring balances the combined numbers of vertices and edges in the color classes, allowing empty classes. Let G be a finite simple graph with n vertices, m edges, maximum degree D and a proper vertex coloring with b ≥ 1 colors. Every positive integer k ≥ min{2D + 1, max{n, D + 2}, D + 128⌈√D⌉, D + 260 + 12b} admits an equitable total k-coloring. This gives an unconditional threshold of D + O(√D) for general graphs and D + O(1) for classes of bounded chromatic number.</p><p>Every bipartite graph admits an equitable total k-coloring for all k ≥ D + 3. At k = D + 2, let the shore sizes be u ≤ v and put s = ⌊(m + n)/k⌋. It suffices that u ≥ s, that the smaller shore has maximum degree below D, that u ≤ 3, or that an explicit pair of reserved-color inequalities holds with one color reserved for the larger shore. The range from D + 2 includes nearly equal shores with v − u ≤ 1, regular bipartite graphs and complete bipartite graphs.</p><p>H.-L. Fu (1994) exhibited a 6-regular graph on eleven vertices with ordinary and equitable total chromatic numbers 7 and 8. It is K<sub>5,6</sub> with a perfect matching added inside the six-vertex shore, as depicted by Sasaki (2013, p. 56, Fig. 4.1). More generally, adding a matching of size j inside the larger shore of K<sub>d−1,d</sub> for d ≥ 2 and 0 ≤ j ≤ ⌊d/2⌋ gives ordinary total chromatic number d + 1. Every optimal coloring has one class of size d − 1 + j and d classes of size d. The equitable minimum is strictly larger exactly when j ≥ 3. For Fu’s graph with d = 6 and j = 3, an explicit matrix certifies an equitable eight-coloring.</p><p>A three-leaf star illustrates a blocked alternating path. A connected graph on five vertices admits no strictly improving two-color component switch from a specified coloring, although a neutral switch followed by a strict improvement equalizes all classes. An exact census finds equal ordinary and equitable minima for all 13,598 nonisomorphic simple graphs of orders one through eight.</p>",
+  "keywords": [
+    "equitable total coloring",
+    "equitable total chromatic threshold",
+    "bipartite graphs",
+    "edge coloring"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/zxcipo753/equitable-total-coloring-sublinear-threshold",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

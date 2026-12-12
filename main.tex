@@ -1,0 +1,1522 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.32in,textheight=8.94in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,array,enumitem,fancyhdr,xcolor,hyperref}
+
+\definecolor{ink}{RGB}{24,68,93}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Equitable total coloring with a sublinear additive term},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Equitable total coloring with a sublinear additive term}
+\fancyhead[R]{\small P. Wu and Q. Peng}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist[enumerate]{leftmargin=*,label=\textup{(\roman*)},itemsep=2pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eqchi}{\chi_{\mathrm{eq}}^{\prime\prime}}
+\newcommand{\eqthr}{\chi_{\mathrm{eq}}^{\prime\prime *}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\title{Equitable total coloring with a sublinear additive term}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An equitable total coloring balances the combined numbers of vertices
+and edges in the color classes. We prove that every simple graph of
+maximum degree \(D\) admits such a coloring for every positive integer
+\(k\ge D+128\ceil{\sqrt D}\). If the vertices are \(b\)-colorable, then
+every \(k\ge D+260+12b\) also suffices. The first construction removes
+a prescribed number of edges from each matching whose color occurs on
+a vertex, while controlling the maximum degree of the removed graph.
+The second partitions the matchings among independent sets. For
+bipartite graphs we obtain every \(k\ge D+3\), and also \(D+2\) under
+several conditions on the two shores. For \(K_{d-1,d}\) with a
+matching of size \(j\) added inside the larger shore, we show that
+every optimal total coloring has class sizes \((d-1+j,d,\ldots,d)\).
+The case \(d=6\), \(j=3\) is the eleven-vertex example of H.-L. Fu
+(1994), depicted by Sasaki (2013, Fig.~4.1). Its ordinary and equitable
+minima are seven and eight. We give an explicit equitable eight-coloring.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(G\) be a finite simple graph. Write \(n=\abs{V(G)}\),
+\(m=\abs{E(G)}\), \(N=n+m\) and \(D=\Delta(G)\), taking \(D=0\)
+for the empty graph. A \emph{total \(k\)-coloring} assigns colors from
+a palette of size \(k\) to the vertices and edges of \(G\). Adjacent
+vertices, edges with a common endpoint, and an edge and either endpoint
+must receive different colors. Write \(C_i\) for the class of color
+\(i\), counting both kinds of objects. We allow empty classes. A
+coloring is \emph{equitable} if the sizes of any two classes differ
+by at most one. Equivalently, if \(N=ks+r\) with \(0\le r<k\), then
+\(r\) classes have size \(s+1\) and the others have size \(s\).
+
+The ordinary and equitable total chromatic numbers \(\chi''(G)\) and
+\(\eqchi(G)\) are the least positive palette sizes for a total coloring
+and an equitable total coloring, respectively. The \emph{equitable
+total chromatic threshold} \(\eqthr(G)\) is the least positive integer
+\(k_0\) for which every \(k\ge k_0\) admits an equitable total
+\(k\)-coloring. It exists since distinct colors suffice for \(k\ge N\).
+Thus
+\[
+ D+1\le\chi''(G)\le\eqchi(G)\le\eqthr(G).
+\]
+The first inequality follows by counting a vertex of maximum degree
+together with its incident edges when the graph is nonempty. We call
+this collection of objects the \emph{star} at the vertex. Graphs with
+\(\chi''(G)=D+1\) and \(\chi''(G)=D+2\) are called Type~1 and
+Type~2, respectively.
+
+Fu~\cite{Fu} conjectured that \(\eqthr(G)\le\max\{\chi''(G),D+2\}\).
+Wang~\cite{Wang} proposed the bound \(\eqchi(G)\le D+2\).
+See Tong, Lin, Yang and Li~\cite[Conjectures 1.1 and 1.2]{Tong}
+for both statements. Wang proved \(\eqchi(G)\le5\) for multigraphs
+with \(D\le3\). This alone gives neither the bound \(D+2\) when
+\(D<3\) nor a guarantee for all larger palettes.
+
+Gui, Wang, Wang and Zhang~\cite{Gui} proved Fu's threshold conjecture
+for subcubic graphs. The distinction matters because adjoining an
+empty class can destroy equitability.
+
+The total graph \(T(G)\) has one vertex for each object of \(G\), with
+adjacency recording the conflicts in a total coloring. Its maximum
+degree is at most \(2D\). The Hajnal--Szemer\'edi theorem~\cite{HS}
+therefore gives \(\eqthr(G)\le 2D+1\). For ordinary total coloring
+Molloy and Reed~\cite{MR} proved an upper bound of \(D\) plus an
+absolute constant. Their method includes coloring a graph of conflicts
+with fresh colors. For equitable coloring there is a further obstacle.
+Even if the graph to be recolored has small maximum degree, it may
+have too few edges to fill the fresh classes. Its complement may also
+have too many edges of a color already used on many vertices.
+
+\begin{theorem}\label{thm:general}
+Suppose that \(G\) admits a proper vertex coloring with \(b\ge1\) colors.
+Then \(G\) has an equitable total \(k\)-coloring for every positive
+integer
+\[
+ k\ge\min\bigl\{2D+1,\ \max\{n,D+2\},\
+                 D+128\ceil{\sqrt D},\ D+260+12b\bigr\}.
+\]
+\end{theorem}
+
+For \(D>0\) the displayed minimum bounds \(\eqthr(G)\), hence also
+\(\eqchi(G)\). For \(D=0\) both parameters are one. Thus the universal
+threshold bound drops from \(2D+1\) to \(D+O(\sqrt D)\) as
+\(D\to\infty\). Taking \(b=\chi(G)\) for nonempty \(G\) gives
+\(\eqthr(G)\le D+O(1)\) on every class of bounded chromatic number.
+The proof requires neither the Total Coloring Conjecture nor an
+ordinary total coloring as input. The two new estimates are
+\(D+128\ceil{\sqrt D}\) and \(D+260+12b\). The standard order bound
+\(\max\{n,D+2\}\) follows from the cone construction used by
+Ma and Ma~\cite[Theorems 3.1--3.2]{Ma}. It recovers Fu's range
+\(k\ge D+2\) for \(D\ge n-2\).
+
+\begin{theorem}\label{thm:bip}
+Every bipartite graph admits an equitable total \(k\)-coloring for
+every \(k\ge D+3\). For \(k=D+2\), fix shores \(P,T\) with
+\(u=\abs P\le v=\abs T\) and put \(s=\floor{N/k}\). The same conclusion
+holds if at least one of the following conditions holds.
+\begin{enumerate}
+\item \(u\ge s\).
+\item Every vertex of \(P\) has degree less than \(D\).
+\item \(u\le3\).
+\item \(u<s\) and the numerical criterion \eqref{eq:reserve} of
+Section~\ref{sec:smallshore} holds with one reserved color.
+\end{enumerate}
+In particular, the threshold is at most \(D+2\) when \(v-u\le1\),
+when \(G\) is regular, or when \(G\) is complete bipartite.
+\end{theorem}
+
+The complete bipartite case is among Fu's results~\cite{Fu}.
+At \(D+1\) even a Type~1 graph may have no equitable optimal
+coloring. In 1994 H.-L. Fu~\cite{Fu} exhibited a 6-regular graph on
+eleven vertices with \((\chi'',\eqchi)=(7,8)\). As depicted by
+Sasaki~\cite[p.~56, Fig.~4.1]{Sasaki}, it is \(K_{5,6}\) with a
+perfect matching added inside the six-vertex shore.
+
+Dantas et al.~\cite{Dantas} used \(K_{2,3}\) blocks to construct an
+infinite family of cubic graphs with \((\chi'',\eqchi)=(4,5)\).
+Adauto, de Figueiredo, Sasaki and Schneider~\cite[Question 7.1]{Adauto}
+asked whether every Type~1 cubic graph of order less than twenty
+admits an equitable total four-coloring. In 2026
+Arevalo~\cite{Arevalo} and Shimizu~\cite{Shimizu} each found
+order-sixteen counterexamples by computation.
+
+Cames van Batenburg et al.~\cite[Proposition 3, Lemma 4 and Corollary 5]{Cames}
+use a cyclic coloring and a forcing argument on \(K_{d-1,d}\) blocks
+joined by edges. Hughes~\cite[Theorem 2.3(a)]{Hughes} gives the exact
+class sizes within a block. We keep one block and count how the class
+sizes change as we join \(j\) disjoint pairs in its larger shore.
+We include the perfect-matching cases for completeness and give an
+explicit eight-color certificate for Fu's graph.
+
+\begin{proposition}\label{prop:profile}
+For \(d\ge2\) and \(0\le j\le\floor{d/2}\), form \(G_{d,j}\) by
+adding a matching of \(j\) edges inside the \(d\)-vertex shore of
+\(K_{d-1,d}\). Then \(\Delta(G_{d,j})=d\), \(\chi''(G_{d,j})=d+1\),
+and every total \((d+1)\)-coloring has class sizes
+\[
+           d-1+j,\quad \underbrace{d,\ldots,d}_{d\text{ classes}}
+\]
+up to permutation. In particular, for \(3\le j\le\floor{d/2}\),
+\(\eqchi(G_{d,j})\ge d+2>\chi''(G_{d,j})\). Fu's graph
+\(G_{6,3}\) has \((\chi'',\eqchi)=(7,8)\).
+\end{proposition}
+
+This separation occurs one color below Fu's proposed range. The
+general conjectures of Fu and Wang, and the question of an absolute
+constant \(C\) in \(\eqthr(G)\le D+C\), remain open here.
+
+\paragraph{Proof strategy.}
+We first color the edges and a set \(H\) of vertices containing the
+high-degree vertices. For the square-root bound, we enlarge \(G[H]\)
+by cliques and choose a proper coloring of this enlarged graph.
+The cliques spread each vertex color over \(H\). A conditional form
+of the Lov\'asz local lemma spreads the incidence conflicts. To obtain
+the right class sizes we then remove an exact quota from each
+matching whose color occurs on \(H\). We give less weight to edges
+at vertices already incident with many conflicts. Rounding preserves
+the quotas with bounded loss at each vertex. For bounded chromatic
+number we instead cut an ordered list of matchings into segments,
+one per independent set, and encode vertex colors by auxiliary edges.
+
+Section~\ref{sec:tools} develops the tools for these constructions.
+Section~\ref{sec:partial} proves the partial coloring lemma, and
+Section~\ref{sec:finish} fills the remaining vertex places.
+Section~\ref{sec:large} treats large palettes and completes
+Theorem~\ref{thm:general}. Sections~\ref{sec:bip} and
+\ref{sec:forced} prove Theorem~\ref{thm:bip} and
+Proposition~\ref{prop:profile}. Section~\ref{sec:exchanges} describes
+two obstructions to local balancing. All these arguments are analytic
+and allow disconnected graphs. The finite computations in
+Section~\ref{sec:census} are separate.
+
+\section{Edge colorings and prescribed class sizes}\label{sec:tools}
+
+\subsection{Balancing matchings and extending an edge coloring}
+
+In a proper edge coloring each class is a matching. Two classes of
+sizes \(A>B+1\) induce alternating paths and even cycles on their
+nonisolated vertices. Some path has one more edge of the larger class.
+Exchanging the colors on that path preserves properness and decreases
+the sum of squared class sizes by \(2(A-B-1)>0\). Iteration terminates
+with an equitable edge coloring on the same palette. We will apply
+this operation to classes consisting only of edges, sometimes with
+auxiliary edges representing vertices included throughout the exchanges.
+
+\paragraph{The fan argument.}
+We recall a proof of Vizing's bound~\cite{Vizing}. A simple graph of
+maximum degree at most \(d\) has a proper edge coloring in \(d+1\)
+colors. Induct on the number of edges, the empty case being immediate.
+Color all edges except \(xy_0\). Say that a color is missing at a
+vertex if it occurs on none of its colored incident edges.
+
+Starting at \(y_0\), build a fan of distinct neighbors
+\(y_0,\ldots,y_j\) of \(x\). At \(y_j\) choose a missing color \(c_j\).
+If it is missing at \(x\), give \(xy_i\) color \(c_i\) for
+\(0\le i\le j\). This shifts the former color of \(xy_{i+1}\) to
+\(xy_i\) for \(i<j\), then inserts the missing color at the end.
+Otherwise follow the unique edge of color \(c_j\) at \(x\), appending
+its other endpoint if new.
+
+At the first repetition, \(c_j=c_i=\beta\) for some \(i<j\), with
+\(xy_{i+1}\) colored \(\beta\). Choose \(\alpha\) missing at \(x\).
+The \(\alpha,\beta\)-component of \(x\) is a path with endpoint \(x\).
+At most one of \(y_i,y_j\) lies on it, since both miss \(\beta\).
+If the component of \(y_i\) avoids \(x\), take \(t=i\), and otherwise
+take \(t=j\). Exchange \(\alpha,\beta\) on the component of \(y_t\),
+allowing an isolated vertex. Now \(\alpha\) is missing at \(y_t\)
+and at \(x\). The prefix through \(y_t\) still admits the shift.
+Indeed, none of \(c_0,\ldots,c_{t-1}\) is \(\alpha\), and the only
+possible occurrence of \(\beta\) in this list is \(c_i\) when
+\(t=j\). In that case \(y_i\) lies in the untouched component of
+\(x\). Shift the prefix and finish with \(\alpha\) on \(xy_t\).
+The fan cannot grow indefinitely, proving the induction. This last
+insertion works with \(k\) colors even if \(x\) has degree \(k\),
+provided every neighbor has degree at most \(k-1\).
+
+\paragraph{Bipartite edge coloring.}
+For a bipartite graph of maximum degree at most \(d\), with \(d>0\),
+K\"onig's bound gives \(d\) colors. Again color all but one edge by
+induction. If its endpoints have no common missing color, choose
+\(a\) missing at one and \(b\) missing at the other. A two-color
+path joining the endpoints would begin and end in different colors,
+so would have even length between opposite shores. Thus the two
+endpoints lie in different components. A switch on one component
+gives a common missing color for the last edge. In both edge-coloring
+bounds we may add unused colors before balancing.
+
+\subsection{Rounding with exact group sums}
+
+\begin{lemma}\label{lem:round}
+Let a subset of the edges of a graph be partitioned into groups.
+Suppose their weights belong to \([0,1]\) and have integer sum in
+each group. They can be rounded to zeros and ones so as to preserve
+every group sum and increase the sum at any vertex by at most four.
+\end{lemma}
+
+\begin{proof}
+Fix all integral entries permanently. If \(f>0\) entries remain
+fractional, impose homogeneous equations on their changes to preserve
+the sum in every group meeting these entries and at every vertex
+incident with at least five of them. Integrality of the group sums
+precludes a group with just one fractional entry. There are \(2f\)
+fractional incidences. Hence the number of equations is at most
+\[
+                    f/2+2f/5<f.
+\]
+Take a nonzero solution and move along it until the first coordinate
+hits the boundary of the unit interval. At least one more entry
+becomes fixed. At any vertex the load stays constant until at most
+four incident entries remain fractional. From that moment the final
+load differs by at most four, since each of these entries stays in
+the unit interval. Repeating the step proves the claim.
+\end{proof}
+
+\subsection{Filling small vertex quotas}
+
+For an uncolored set of vertices, an external prohibition is a fixed
+restriction on the color of a vertex. In applications it comes from
+a colored neighbor or an incident edge.
+
+\begin{lemma}\label{lem:fill}
+Let \(U\) be a set of \(\ell>0\) uncolored vertices. Prescribe
+nonnegative integer quotas for \(K\ge1\) colors summing to \(\ell\),
+each at most \(t\). Each vertex has at most \(d\) neighbors in \(U\),
+and the sum of its degree in \(U\) and the number of colors externally
+forbidden there is at most \(2d\). Each color is externally forbidden
+on at most \(Z\) vertices of \(U\). A proper coloring respecting all
+prohibitions and quotas exists if
+\begin{equation}\label{eq:fill}
+                         3dt+Z<\ell .
+\end{equation}
+The bounds \(d,t,Z\) may be real.
+\end{lemma}
+
+\begin{proof}
+Color as many vertices of \(U\) as possible without violating any
+restriction or exceeding any quota. Suppose \(v\) is left uncolored.
+Draw an arc \(i\to j\) between different colors if some vertex of
+color \(i\) could move to \(j\) ignoring its capacity. Let \(A\)
+consist of the colors from which an underfilled color is reachable,
+including the underfilled colors themselves.
+
+Along a simple path to an underfilled color, move the witnesses of
+the arcs in reverse order. When a witness moves, the destination
+class is a subset of its original class, so the move is legal.
+This creates room in the first class, which has only lost members.
+Consequently every color of \(A\) was blocked at \(v\) by a neighbor
+or an external prohibition. Thus \(\abs A\le2d\).
+
+Fix an underfilled color \(j\). Every vertex outside the classes of
+\(A\), including each uncolored vertex, is forbidden \(j\) externally
+or has a neighbor colored \(j\). Otherwise it yields an arc into
+\(A\) or an immediate insertion. Counting the vertices in the
+classes of \(A\) and then those outside gives
+\(\ell\le\abs A t+Z+dt\le3dt+Z\), contrary to \eqref{eq:fill}.
+\end{proof}
+
+\paragraph{Adding two balanced lists.}
+We call a list of integers balanced if its range is at most one.
+Pairing two balanced lists of equal length in opposite sorted orders
+gives balanced sums. Indeed, subtract the minimum from each list.
+The two sets of positions occupied by ones are then disjoint or
+cover the entire list. This observation lets us choose vertex quotas
+to complement edge counts. It also allows equitable colorings on a
+common palette to be combined over disjoint components.
+
+\section{Coloring all edges and a specified set of vertices}\label{sec:partial}
+
+Suppose \(D>0\) and \(D<k\le2D\). Write \(x=m/D\ge1\). Fix
+\(H\subseteq V(G)\) of size \(h\le256x\) and set
+\[
+ L=V(G)\setminus H,\qquad w(v)=\abs{N_G(v)\cap L}\quad(v\in H),
+ \qquad W=\frac{m+h}{k}.
+\]
+We color \(E(G)\cup H\), imposing all conflicts between these objects.
+In addition to balancing their classes, we need to limit the number
+of vertices in \(L\) that lose a given color through a neighbor in
+\(H\). The sum of the corresponding weights \(w(v)\) bounds this
+number, even when the neighborhoods overlap.
+
+\begin{lemma}\label{lem:partial}
+There is an equitable coloring of \(E(G)\cup H\) satisfying
+\begin{equation}\label{eq:weight}
+              \sum_{v\in H\cap C_i}w(v)\le D+2h
+              \qquad\text{for every color }i
+\end{equation}
+under either of the following hypotheses.
+\begin{enumerate}
+\item \(k\ge D+128\ceil{\sqrt D}\).
+\item \(k\ge D+260+12b\) and \(G[H]\) is \(b\)-colorable for some
+integer \(b\ge1\).
+\end{enumerate}
+\end{lemma}
+
+If \(h=0\), use an equitable edge coloring. If \(W\le1\), use a
+different color for each object. For the rest of the proof assume
+\(h>0\) and \(W>1\).
+
+\subsection{Spreading the incidence conflicts}\label{sec:blocks}
+
+Under hypothesis~\textup{(i)} put
+\[
+ y=\ceil{\sqrt D},\qquad p=D+16y,\qquad r=k-p,\qquad \tau=r/k.
+\]
+Since \(k\le2D\), we have \(D\ge128y\), hence \(y\ge128\).
+Also \(p\le9D/8\), \(r\ge112y\) and \(\tau\le1/2\). Give the edges
+an equitable coloring with the first \(p\) colors, and write \(e_i\)
+for the number of edges of color \(i\). Reserve the last \(r\) colors
+for the edges to be removed.
+
+Order \(H\) by nonincreasing weight \(w\). From the remaining list
+take repeatedly the longest initial block \(B\) satisfying
+\[
+                \abs B\le\min_{v\in B}w(v)+8y.
+\]
+Make each block a clique in an auxiliary copy of \(G[H]\). For a
+vertex \(v\) of a block of minimum weight \(u\), its degree in this
+graph is at most
+\[
+             D-w(v)+u+8y-1\le p-8y-1 .
+\]
+A greedy coloring therefore shows that proper vertex colorings with
+the first \(p\) colors exist. Choose one uniformly at random.
+
+Every such coloring has two useful properties. First, each color
+occurs at most once in each block, and all blocks except possibly
+the last have size at least \(8y\). Thus its number \(v_i\) of
+vertices satisfies
+\begin{equation}\label{eq:vertex}
+ v_i\le \ceil{\frac{h}{8y}}\le \ceil{\frac{x}{4}}\le\floor{W}.
+\end{equation}
+Here \(h\le256x\) and \(y\ge128\). For \(x\le4\) the last inequality
+uses \(W>1\), and for \(x>4\) it follows from \(W\ge x/2\) and
+\(\floor{x/2}\ge\ceil{x/4}\). Second, the largest weight in the first
+block is at most \(D\). If \(B'\) immediately follows \(B\), its
+first vertex could not be appended to \(B\). Hence
+\(\abs B+1>\max_{v\in B'}w(v)+8y\). In particular the maximum in
+\(B'\) is at most \(\abs B\). Summing the block maxima gives the
+stronger bound \(D+h\) in \eqref{eq:weight}.
+
+\paragraph{Conditional avoidance.}
+A conflict is an edge whose color agrees with the color of an
+endpoint in \(H\). A vertex creates at most one such conflict, but
+many of its neighbors could create conflicts incident with it. For
+each \(z\in V(G)\), let \(B_z\) be the event that at least \(y\)
+vertices \(v\in U_z=N_G(z)\cap H\) have received the edge color of
+\(vz\).
+
+The coordinates of a uniform proper coloring are dependent. Given
+any assignment to all the other vertices that has positive probability,
+a vertex is uniform on its available colors, of which there are at
+least \(8y\). Averaging this bound over the other coordinates shows
+that a prescribed label has probability at most \(1/(8y)\) conditional
+on any event of positive probability determined off that vertex.
+For \(y\) distinct vertices and a conditioning event determined off
+all of them, expose the prescriptions successively. At each step
+the preceding prescriptions are still determined off the next
+vertex. The joint conditional probability is at most \((8y)^{-y}\),
+with the bound immediate if a prefix has probability zero. In
+particular, for any event \(A\) of positive probability determined
+outside \(U_z\), a union bound gives
+\[
+ \Pr(B_z\mid A)\le
+ \binom{D}{y}(8y)^{-y}\le
+ \left(\frac{3D}{8y^2}\right)^y\le 2^{-y}.
+\]
+For the middle bound, \(j!\ge(j/3)^j\) follows by induction from
+\((1+1/j)^j\le\sum_{i=0}^j1/i!<3\), using \(i!\ge2^{i-1}\)
+for \(i\ge1\).
+
+Here is the conditional local lemma argument in full. Join events
+when their variable sets intersect. Each event has at most \(D^2\)
+neighbors, as each of at most \(D\) variables belongs to at most
+\(D\) sets. The preceding estimate applies after avoiding any
+collection of nonneighbors. Set \(a=1/(2(D^2+1))\). We have
+\[
+       2^{-y}\le\frac{1}{4(D^2+1)}\le a(1-D^2a).
+\]
+Indeed \(D\le y^2\) and \(2^y\ge4(y^4+1)\) for \(y\ge128\), by
+checking \(128\) and using \((129/128)^4<2\) at each subsequent step.
+
+For a set \(\mathcal S\) of events write \(A(\mathcal S)\) for their
+joint avoidance. We prove by induction on \(\abs{\mathcal S}\)
+that \(A(\mathcal S)\) has positive probability and that
+\(\Pr(B_z\mid A(\mathcal S))\le a\) for \(B_z\notin\mathcal S\).
+The empty set is covered by the unconditional estimate. At the next
+size, avoiding the last event conditional on avoiding all the others
+has probability at least \(1-a>0\), proving positivity.
+Partition \(\mathcal S\) into the nonneighbors \(\mathcal U\) and
+neighbors \(\mathcal V\) of \(B_z\). If \(\mathcal V\) is empty
+we already have the bound. Otherwise induction applied to
+\(\mathcal U\) and a union bound give
+\[
+ \Pr(B_z\mid A(\mathcal S))
+ \le\frac{\Pr(B_z\mid A(\mathcal U))}
+          {\Pr(A(\mathcal V)\mid A(\mathcal U))}
+ \le\frac{2^{-y}}{1-D^2a}\le a .
+\]
+This proves the induction and permits us to avoid every \(B_z\).
+
+Fix a coloring avoiding those events. Write \(F\) for the graph of
+conflicting edges and \(f_i\) for their number in color \(i\).
+A vertex receives at most \(y-1\) conflicts from its neighbors and
+creates at most one itself. Charging each conflict to its endpoint
+of the same color gives
+\begin{equation}\label{eq:conflicts}
+      f_i\le v_i,\qquad \abs{E(F)}\le h,\qquad d_F(z)\le y
+      \quad(z\in V(G)).
+\end{equation}
+
+\subsection{Removing exact quotas from the matchings}\label{sec:removal}
+
+Write \(s=\floor W\). We first assign targets \(s_i\in\{s,s+1\}\)
+to the \(k\) colors, summing to \(m+h\), so that \(s_i\le e_i\) for
+all \(i\le p\). To see that this is possible, observe that
+\[
+ ph\le (9/8)256m\le rm,\qquad \frac{m}{p}\ge\frac{m+h}{k}=W .
+\]
+The first inequality uses \(r\ge112y\). In particular every old
+matching has at least \(s\) edges. If \(m/p\ge s+1\), the larger
+target is possible everywhere. Otherwise exactly \(m-ps\) of the old
+colors can take the larger target. Together with the \(r\) new
+colors this supplies enough choices, since
+\[
+         m-ps+r\ge m+h-ks
+         \qquad\text{by}\qquad h\le rm/p<r(s+1).
+\]
+
+We need to enforce the individual targets only for
+\(I=\{i\le p:v_i>0\}\). For \(i\in I\) remove its \(f_i\)
+conflicting edges and exactly
+\[
+                   b_i=e_i-f_i+v_i-s_i
+\]
+other edges from its matching. Call the latter matching of \(e_i-f_i\)
+possible choices the eligible edges of color \(i\).
+The inequalities \(0\le b_i\le e_i-f_i\) follow from
+\(s_i\le e_i\), \eqref{eq:conflicts} and \eqref{eq:vertex}. Let \(R\)
+be the graph of all removed edges, including \(F\). We will choose the
+removals so that \(\Delta(R)\le r-1\).
+
+When \(x\le12\) any choices suffice. All removed edges have colors
+in \(I\), so their degree at a vertex is at most
+\(\abs I\le h\le3072<r\). Suppose henceforth that \(x>12\).
+An initial fractional choice of weight \(\tau\) on each eligible
+edge would leave little room at vertices with many compulsory
+removals. We discount each endpoint \(z\) according to the fraction
+\(g(z)=d_F(z)/r\) of the new palette already needed there. Give
+weight one to the conflicts and put
+\[
+                   P(uz)=\tau\bigl(1-g(u)-g(z)\bigr)
+\]
+on the eligible edges. Since \(g(z)\le y/r\le1/4\), these weights
+lie in \([\tau/2,\tau]\). The total load at any vertex \(z\) is at most
+\begin{equation}\label{eq:margin}
+\begin{aligned}
+ d_F(z)+D\tau(1-g(z))
+   &=r-(r-d_F(z))\frac{k-D}{k}\\
+   &\le r-\frac{3r(k-D)}{4k}\le r-5376 .
+\end{aligned}
+\end{equation}
+Indeed \(r\ge112y\), \(k-D\ge128y\), \(k\le2D\) and \(y^2\ge D\).
+
+The reason for working with matchings is that a given matching
+pays the discount at each vertex at most once. Its total loss
+relative to the constant weight \(\tau\) is at most
+\[
+                \tau\sum_zg(z)=\frac{2\abs{E(F)}}{k}\le\frac{2h}{k}.
+\]
+Let \(P_i\) be the weight sum on the eligible edges of color \(i\).
+If \(P_i>b_i\), scale these weights down to sum to \(b_i\).
+If \(P_i\le b_i\), the increase \(A_i=b_i-P_i\) satisfies
+\begin{equation}\label{eq:restore}
+ \begin{aligned}
+ A_i&\le (p/k)(e_i-f_i)+v_i-s_i+2h/k
+           \le 2+v_i+2h/k,\\
+ e_i-f_i&\ge 8x/9-1-x/4-1\ge 2x/5 .
+ \end{aligned}
+\end{equation}
+For the first line use \(e_i\le m/p+1\) and \(s_i\ge W-1\).
+For the second use \(p\le9D/8\), \(f_i\le v_i\le\ceil{x/4}\)
+and \(x>12\).
+
+Distribute \(A_i\) among these edges in proportion to their remaining
+capacities \(1-P(uz)\). The capacities suffice because \(b_i\le e_i-f_i\).
+The increase at a single edge is bounded by
+\[
+ \frac{1-\tau/2}{1-\tau}\frac{A_i}{e_i-f_i}
+       \le \frac{3A_i}{2(e_i-f_i)}
+\]
+since \(\tau\le1/2\). Each vertex meets at most one eligible edge
+per color. By \eqref{eq:restore} its total increase is at most
+\begin{equation}\label{eq:cost}
+ \frac{15}{4x}\left(2\abs I+h+\frac{2\abs I h}{k}\right)
+       \le \frac{75h}{4x}\le4800 ,
+\end{equation}
+where \(\sum_{i\in I}v_i=h\) and \(\abs I\le\min\{h,k\}\).
+Apply Lemma~\ref{lem:round} to the eligible edges grouped by
+their old colors. The rounded sums are exactly \(b_i\).
+Equations~\eqref{eq:margin} and \eqref{eq:cost} give
+\[
+                 \Delta(R)\le r-5376+4800+4\le r-1 .
+\]
+
+Color \(R\) with the \(r\) reserved colors by Vizing's bound. All
+conflicts have been removed, and every color in \(I\) has its target
+size. Every other class contains only edges. Balance these classes
+among themselves by alternating paths. Their sum is the sum of their
+targets, so the balanced sizes all lie in \(\{s,s+1\}\). The colors
+on \(H\) have stayed fixed, preserving \eqref{eq:weight}. This proves
+Lemma~\ref{lem:partial}\textup{(i)}. \qed
+
+\subsection{Assigning segments of matchings to independent sets}\label{sec:segments}
+
+The degree allowance in \eqref{eq:margin} is proportional to
+\(r(k-D)/k\). With bounded \(k-D\) this quantity can tend to zero.
+Under hypothesis~\textup{(ii)} we use the vertex coloring to separate
+the palettes in advance. Each palette will receive both a specified
+number of edges and all vertices of one independent set.
+
+Partition \(H\) into independent sets \(S_1,\ldots,S_b\) of sizes
+\(h_i\), allowing empty sets. Here \(D\ge260+12b\ge272\), so
+\(m\ge h\). Divide the palette into blocks of sizes \(p_i\) by
+rounding the numbers
+\[
+                      \frac{k}{2b}+\frac{k h_i}{2h}
+\]
+up or down with sum \(k\). For any list with integer sum this is
+possible by rounding down first and distributing the shortfall
+among the nonintegral entries. In particular,
+\(p_i-1\ge k h_i/(2h)\), since \(k/(2b)\ge6\).
+Similarly round \(p_iW\) to integers \(T_i\) summing to \(m+h\).
+As \(p_iW\ge h_i(m+h)/(2h)\ge h_i\), the required numbers
+\(M_i=T_i-h_i\) of edges are nonnegative and sum to \(m\).
+
+Take an equitable edge coloring in \(q=D+1\) colors and put
+\(a=m/q\ge1/2\). Order the matchings so that the first \(j\) have
+\(\floor{ja}\) edges in all. Indeed the differences
+\(\floor{ja}-\floor{(j-1)a}\) have precisely the multiset of
+matching sizes. List the edges consecutively in this order, with any
+order inside a matching. Cut this list into consecutive segments of
+lengths \(M_1,\ldots,M_b\).
+
+We claim that segment \(i\) has maximum degree at most \(p_i-2\).
+First \(qh/m\le256(D+1)/D\le257\). Hence
+\[
+ p_i(1-W/a)=p_i\frac{k-q-qh/m}{k}
+ \ge \left(\frac{k}{2b}-1\right)\frac{2+12b}{k}\ge5,
+\]
+where the final inequality follows from \(k\ge12b\). It follows
+that \(M_i\le p_iW+1\le(p_i-3)a\), since \(2a\ge1\).
+If the segment met at least \(p_i-1\) nonempty matchings, it would
+contain at least \(p_i-3\) entire intervening lists. Their total
+length is at least \((p_i-3)a-1\) by the cumulative floors.
+One more edge at each end would give length at least
+\((p_i-3)a+1\), a contradiction. Thus at most \(p_i-2\) matchings
+meet the segment, proving the claim.
+
+For segment \(i\), order \(S_i\) by nonincreasing \(w\) and partition
+it into consecutive blocks of \(p_i-1\) vertices, with a possibly
+shorter last block. Add a separate new center for each block and
+join it to the block members. An original vertex gains at most one
+edge, so the augmented simple graph has maximum degree at most
+\(p_i-1\). Give it an equitable edge coloring with the \(p_i\) colors
+of its palette block. Interpret each new edge as the color of its
+original endpoint. This enforces incidence constraints within the
+segment. The vertices using this palette lie in the independent set
+\(S_i\), and the other segments have disjoint palettes. The sizes
+are the balanced division of \(T_i\) among \(p_i\) colors. Each lies
+between \(\floor W\) and \(\ceil W\), since these bounds multiplied
+by \(p_i\) enclose \(T_i\).
+
+Finally a given color can occur on at most one vertex per center.
+The largest weight in the first block is at most \(D\). Each later
+maximum is bounded by the average weight of the preceding full
+block. For a color in palette block \(i\) the sum in
+\eqref{eq:weight} is therefore at most
+\[
+      D+\frac{\sum_{v\in S_i}w(v)}{p_i-1}
+        \le D+\frac{Dh_i}{p_i-1}\le D+2h .
+\]
+This proves Lemma~\ref{lem:partial}\textup{(ii)}. \qed
+
+\section{Extending the coloring to all vertices}\label{sec:finish}
+
+Continue to assume \(D<k\le2D\), and suppose that
+\(k\ge D+128\ceil{\sqrt D}\) or \(k\ge D+260+12b\) with \(G\)
+\(b\)-colorable. In either case \(D\ge272\) and \(k-D\ge272\).
+If \(n\le256x\), Lemma~\ref{lem:partial} with \(H=V(G)\) suffices.
+Suppose \(n>256x\), and put
+\[
+ H=\{v:d_G(v)\ge D/8\},\qquad L=V(G)\setminus H,\qquad
+ h=\abs H,\qquad \ell=\abs L .
+\]
+Summing degrees gives \(hD/8\le2m\), whence
+\begin{equation}\label{eq:sparse}
+                 h\le16x,\qquad \ell>240x,\qquad h<\ell/15.
+\end{equation}
+For any uncolored subset of \(L\), a vertex \(v\) has internal degree
+less than \(D/8\). After all edges have been colored, the internal
+degree plus the number of externally forbidden colors is at most
+\(2d_G(v)\). Indeed, each neighbor contributes at most one to this
+sum, and each incident edge forbids at most one color. Thus we may
+use \(d=D/8\) in Lemma~\ref{lem:fill}.
+
+\subsection{Many low-degree vertices}
+
+Suppose \(\ell>4D\). Color \(E(G)\cup H\) by Lemma~\ref{lem:partial}.
+Choose balanced quotas for \(L\) summing to \(\ell\), paired in
+opposite order with the partial sizes. They are bounded by
+\(t=\ceil{\ell/k}\le\ell/k+1\). Each color is forbidden at vertices
+of \(L\) through neighbors in \(H\) or endpoints of edges of that
+color. By \eqref{eq:weight}, we can use
+\[
+ Z=D+2h+2(W+1)\le D+37x,
+\]
+since \(W=(m+h)/k\le x(1+16/D)\), \(x\ge1\) and \(D\ge272\).
+Using \eqref{eq:sparse} and \(\ell>4D\) gives
+\[
+ \frac{3(D/8)t+Z}{\ell}
+ <\frac38\left(1+\frac14\right)+\frac14+\frac{37}{240}<1 .
+\]
+Lemma~\ref{lem:fill} now supplies the requested quotas, and the
+opposite pairing makes the final sizes equitable.
+
+\subsection{Finishing the colors of the high-degree vertices first}\label{sec:few}
+
+Suppose \(\ell\le4D\). Now one vertex of \(H\) could forbid its color
+on almost all of \(L\). We give the vertices of \(H\) distinct colors,
+complete those colors to their final sizes, and use only the other
+colors for the remaining vertices. From \eqref{eq:sparse} and
+\(n\ge D+1\) we have
+\[
+                   h<4D/15,\qquad 15D/16\le\ell\le4D .
+\]
+
+\paragraph{A center for the vertices of \(H\).}
+Set \(p=D+2\), \(r=k-p\ge270\) and \(a=m/p\). Add a center adjacent
+to every vertex of \(H\) and to \(p-h\) new leaves. Delete one leaf
+edge temporarily. The maximum degree is now at most \(p-1\), so
+Vizing's bound gives an edge coloring in \(p\) colors. Restore the
+deleted edge in the missing color at the center, then balance all
+edge classes. The center sees each color once. Since there are
+\(m+p\) edges in all, the number \(e_i\) of original edges of
+color \(i\) is either \(\floor a\) or \(\ceil a\). Read the spokes
+to \(H\) as vertex colors and discard the leaf edges. The \(h\)
+colors on \(H\) form a set \(I\), and each \(i\in I\) has current
+size \(e_i+1>a\).
+
+Set \(s=\floor{N/k}\) and assign targets \(s_i\in\{s,s+1\}\) of
+sum \(N\), giving smaller targets to \(I\) first. For \(i\in I\)
+we have
+\begin{equation}\label{eq:targets}
+                 \frac Nk-1\le s_i\le\frac{N+h}{k}.
+\end{equation}
+Indeed, assigning a larger target to any member of \(I\) requires
+\(N-ks>k-h\). Also \(s_i\ge1\) since \(N\ge2D+1\ge k\).
+
+\paragraph{Surpluses.}
+Write \(z_+=\max\{z,0\}\). For \(i\in I\) we must remove
+\(b_i=(e_i+1-s_i)_+\le e_i\) original edges. Give each edge of a
+nonempty matching \(i\in I\) weight \(b_i/e_i\). This is at most
+\(r/k+4/a\). For \(a<4\) this follows from the unit bound. For
+\(a\ge4\) and positive surplus, \eqref{eq:targets} gives
+\[
+ b_i-(r/k)e_i=(p/k)e_i+1-s_i
+     \le (p/k)(a+1)+2-N/k\le p/k+2\le3 ,
+\]
+and \(e_i\ge a-1\ge3a/4\). Each vertex meets at most one edge in
+each matching. Its load is at most
+\[
+ \frac{hr}{k}+\frac{4h}{a}\le\frac{4r}{15}+68,
+ \qquad\text{since}\qquad \frac ha\le\frac{16(D+2)}D\le17 .
+\]
+Lemma~\ref{lem:round} yields the exact removals with maximum degree
+at most \(4r/15+72\le r-1\). Color these edges in the \(r\) new
+colors and balance the edge classes among all \(K=k-h\) colors
+outside \(I\). No vertex yet has any of these colors. All edge
+colors will now stay fixed.
+
+\paragraph{Deficits.}
+For each \(i\in I\) still short of its target we must choose
+\(\delta_i=(s_i-e_i-1)_+\) vertices in \(L\). When \(\delta_i>0\),
+no edges of this color were removed. By \eqref{eq:targets},
+\(e_i+1>a\), and \(m=pa\), we obtain
+\begin{equation}\label{eq:deficit}
+ \delta_i<\frac{\ell+2h-ra}{k},\qquad
+ \ell>\delta_i k+ra-2h,\qquad ra-2h\ge236a .
+\end{equation}
+The last bound uses \(h\le17a\) and \(r\ge270\). Thus
+\(\delta_i<\ell/k\le4\) for every positive deficit, and
+\(\delta_i\le\ell/k\) also holds at zero.
+
+Fill the positive deficits greedily, one color at a time. At most
+\(4h\) vertices have already been used. For color \(i\), at most
+\(D\) vertices see its unique vertex in \(H\), at most \(2(a+1)\)
+meet one of its edges, and at most \((\delta_i-1)D/8\) see an
+earlier choice of color \(i\) in \(L\). These exclusions total less
+than \(\ell\). Indeed,
+\[
+ D+(\delta_i-1)D/8\le\delta_i k,\qquad
+ 4h+2(a+1)\le74a
+\]
+by \(h\le17a\) and \(a\ge1/2\), and \eqref{eq:deficit} gives the
+strict inequality. This completes all classes in \(I\).
+
+\paragraph{Remaining vertices.}
+Write \(\ell'=\ell-\sum_{i\in I}\delta_i\). We have
+\begin{equation}\label{eq:remaining}
+ \begin{aligned}
+ \ell'&\ge\ell(1-h/k)\ge\ell(1-\ell/(15D))
+             \ge(15/16)^2D\ge7D/8,\\
+ \ell'&\ge11\ell/15>176x,\qquad K\ge11D/15 .
+ \end{aligned}
+\end{equation}
+For the first line the quadratic is increasing on
+\([15D/16,4D]\). The second uses \(h<4D/15\) and \eqref{eq:sparse}.
+
+Distribute \(\ell'\) in balanced quotas over the \(K\) remaining
+colors, in reverse order of their balanced edge counts. The resulting
+sums are balanced and add to \(\sum_{i\notin I}s_i\), so each sum
+belongs to \(\{s,s+1\}\). In particular every current edge count in
+this palette is at most \(s+1\). Only edges can forbid a color of this
+palette externally. We may take
+\[
+ Z=2(s+1)\le2x+2(4+4/15+1)=2x+158/15,
+ \qquad t=\ceil{\ell'/K}\le\ell'/K+1 ,
+\]
+using \(n=\ell+h\le4D+4D/15\). By \eqref{eq:remaining} and
+\(D\ge272\),
+\[
+ \frac{3(D/8)t+Z}{\ell'}
+ \le\frac38\left(\frac{15}{11}+\frac87\right)
+       +\frac{2}{176}+\frac{158\cdot8}{15\cdot7\cdot272}
+ =\frac{78191}{78540}<1 .
+\]
+Lemma~\ref{lem:fill} finishes the coloring. This proves both improved
+bounds in Theorem~\ref{thm:general} for \(D<k\le2D\).
+
+\section{Larger palettes}\label{sec:large}
+
+\subsection{Equitable vertex coloring by a cut and replacements}
+
+We give the maximum-degree form of the Hajnal--Szemer\'edi
+theorem~\cite{HS}. The proof follows DeBiasio's cut and replacement
+argument~\cite[Lemmas 2.1 and 2.2]{DeBiasio}. For an earlier short
+proof see Kierstead and Kostochka~\cite{KK}. We isolate the
+replacement step since it will also select the vertices of one
+color in a bipartite graph.
+
+\paragraph{Replacement step.}
+Let a graph of maximum degree at most \(k-1\) have two parts \(U,V\).
+Suppose we have selected an independent set in each part, of combined
+size \(j\), and the graph has at least \(kj-1\) vertices. We can
+make the union independent while retaining its two part sizes and
+all vertices initially isolated in the union. Indeed, any edge in
+the union crosses the partition. The closed neighborhoods of the
+selected vertices cover at most \(kj-2\) vertices, since each endpoint
+of this edge is covered at least twice. Choose an uncovered vertex
+and replace the endpoint on its side by that vertex. The new choice
+is isolated, all previously isolated choices remain isolated, and
+each part is still independent. The number of isolated choices
+strictly increases, so the process terminates.
+
+\paragraph{The cut.}
+We prove by induction on \(k\) that a graph of maximum degree at most
+\(k-1\) has an equitable vertex \(k\)-coloring. The assertion is clear
+for \(k=1\) and when the order is at most \(k\). If needed, add a
+disjoint clique on fewer than \(k\) vertices to make the order \(ks\).
+Here \(s\ge2\), and it suffices to find classes of size \(s\) since
+the added vertices receive distinct colors.
+
+Over partitions into two nonempty parts maximize
+\[
+                 \Phi(U,V)=s e(U,V)-\abs U\abs V ,
+\]
+where \(e(U,V)\) counts crossing edges. Write
+\(\abs U=sq+u\) and \(\abs V=sp+v\), with \(0\le u,v<s\).
+Consider a nonempty independent proper subset of \(U\) of size \(j\)
+whose members each have at least \(d\) neighbors in \(U\). Moving
+it to \(V\) gains at least \(jd\) crossing edges and loses at most
+\(j(k-1-d)\). The change in \(\Phi\) is at least
+\[
+ sj(2d-k+1)-j(2\abs U-ks)+j^2
+       =j(2sd+s-2\abs U+j).
+\]
+By maximality,
+\[
+                      j\le 2(\abs U-sd)-s .
+\]
+Applied to a singleton, the inequality gives internal maximum degree
+at most \(q\) in \(U\), and at most \(q-1\) when \(q>0\) and
+\(2u\le s\). A singleton part has \(q=0\) and degree zero. The
+corresponding assertions hold in \(V\).
+
+If \(u=v=0\), both quotients are positive and sum to \(k\).
+Induct on each side with its own palette of \(q\) or \(p\) colors.
+Otherwise \(u+v=s\) and \(q+p=k-1\). Relabel the parts so that
+\(u\le v\). The side \(U\) already has the degree bound required
+for induction when \(q>0\). On the other side we must arrange that
+each remaining vertex of internal degree \(p\) loses a neighbor.
+
+Choose an inclusion-maximal independent set \(T\) among the vertices
+of internal degree \(p\) in \(V\). If \(T\) is nonempty and proper,
+the move inequality on that side gives \(\abs T\le2v-s\le v\).
+If \(T=V\), then \(p=0\) and \(\abs T=v\). Thus in all cases we
+can extend \(T\) greedily to \(v\) independent vertices of \(V\).
+Indeed, \(\abs V=sp+v\ge(p+1)v\) and each choice excludes at most
+\(p+1\) vertices including itself. Every member of \(T\) has at most
+\(k-1-p=q\) neighbors across the cut. At least
+\[
+          q(s-\abs T)+u\ge(q+1)u
+\]
+vertices of \(U\) have no neighbor in \(T\). Choose \(u\) independent
+vertices among them greedily, using the internal degree bound \(q\).
+
+The union has size \(s\), and every member of \(T\) is isolated in it.
+The replacement step gives an independent set of size \(s\) containing
+\(T\), with \(u\) vertices in \(U\) and \(v\) in \(V\). Delete this
+set. By maximality of \(T\), every surviving vertex formerly of
+internal degree \(p\) in \(V\) has lost a neighbor. A part with zero
+quotient has disappeared. Induction on each nonempty remainder gives
+\(q\) and \(p\) classes of size \(s\) on disjoint palettes. The
+deleted set is the last color class, completing the induction.
+
+\subsection{Two applications to total coloring}
+
+In \(T(G)\) the degree at an original vertex \(v\) is \(2d_G(v)\).
+At an original edge \(uv\) it is \(d_G(u)+d_G(v)\). Thus the
+preceding theorem applies for every \(k\ge2D+1\), including every
+positive \(k\) when \(D=0\).
+
+For the order bound, form the cone over \(G\) by joining a new
+center \(x\) to every vertex. In their proofs for graphs with a
+universal vertex, Ma and Ma~\cite[Theorems 3.1--3.2]{Ma} equitably
+edge-color the cone and read the spoke colors as vertex colors in
+\(G\). For \(D\le n-2\), only \(x\) has degree \(n\).
+Thus the vertices of maximum degree induce a forest, so the criterion
+in~\cite[Lemma 2.5]{Ma} gives \(n\) edge colors. Larger palettes
+follow by adjoining empty matchings and balancing again.
+
+Here is a direct fan proof for all \(k\ge\max\{n,D+2\}\).
+Each old vertex has degree at most \(k-1\), while \(x\) has degree
+\(n\le k\).
+If \(n<k\), use Vizing's bound directly. If \(n=k\), leave one
+spoke uncolored and color all other edges in \(k\) colors. Insert
+the last spoke by the fan argument of Section~\ref{sec:tools}
+rooted at \(x\). The center has a missing color before insertion,
+and every neighbor has one throughout the construction.
+
+Balance all augmented edge classes, including the spokes. Reading a
+spoke as the color of its old endpoint gives distinct vertex colors
+avoiding their incident edge colors. The class sizes are unchanged.
+This gives every \(k\ge D+2\) when \(D\ge n-2\). Together with
+Sections~\ref{sec:partial} and~\ref{sec:finish} the two applications
+cover every palette in Theorem~\ref{thm:general}. \qed
+
+\section{Bipartite graphs}\label{sec:bip}
+
+Let the shores be \(P,T\) with \(\abs P=u\le v=\abs T\).
+An edgeless graph admits every positive palette by distributing its
+vertices evenly. Assume \(D>0\) and fix
+\[
+               k\ge D+2,\qquad q=k-2,\qquad
+               s=\floor{\frac{m+u+v}{k}} .
+\]
+If both shores have room for a class of size \(s\), we can reserve
+one color for each shore and split at most one further color between
+them. If \(u<s\), we first color all of \(P\) and the edges together,
+leaving a matching problem on \(T\).
+
+\subsection{Both shores can accommodate a small class}\label{sec:largeshore}
+
+Suppose \(u\ge s\). By the bipartite edge bound, take \(q\) equitable
+matchings of sizes \(e_1\ge\cdots\ge e_q\), and add two colors with
+no edges. Assign targets in \(\{s,s+1\}\) of sum \(N\) in nonincreasing
+order, with the matching colors first. Denote the last two targets
+by \(a\le b\), assigning \(a\) to \(P\) and \(b\) to \(T\).
+We have \(a=s\le u\) and \(b\le v\). Indeed, if \(v=s\), then
+\(u=v=s\), so \(N\le qs+2s=ks\) and both targets equal \(s\).
+
+For \(1\le i\le q\) let \(d_i\) be the target of color \(i\) minus
+\(e_i\). These vertex demands are nonnegative and differ by at most
+one. To see nonnegativity, \(m\le qu\) and \(v\ge u\) give
+\(N/k\ge m/q\). If \(m/q\le s\), every matching fits a small target.
+Otherwise \(s<m/q<s+1\) and exactly \(m-qs\) matchings have
+size \(s+1\). There are at least that many large targets, since
+\(N-ks=m-qs+u+v-2s\). For the spread, between any earlier and
+later index both the target and the matching size drop by zero or
+one. The difference of these drops has absolute value at most one.
+
+\paragraph{One demand to split.}
+Choose \(j\) with minimum demand \(d=d_j\). Of the
+\(\sum_i d_i=u+v-a-b\) places, exactly \(u-a\) are to go to
+\(P\). Order the indices other than \(j\) arbitrarily, and assign
+to \(P\) a longest prefix of total demand at most \(u-a\). The
+remaining amount \(c\) needed on \(P\) satisfies \(0\le c\le d\).
+If there is a next demand it is at most \(d+1\) and strictly larger
+than the integer \(c\). If the prefix contains all the other indices,
+the assertion follows from \(u-a\le\sum_i d_i\). Allocate \(c\)
+places of color \(j\) to \(P\) and \(d-c\) to \(T\), with all
+remaining demands on \(T\).
+
+We choose these \(d\) vertices of color \(j\) outside the endpoints
+of its matching. There is nothing to choose if \(d=0\). Otherwise
+\(e_j+d\le s+1\) implies \(e_j\le s\le a,b\). Thus the \(u-e_j\)
+and \(v-e_j\) candidates suffice on the two shores, since
+\(c\le u-a\) and \(d-c\le v-b\). Moreover,
+\[
+ u+v-2e_j=\sum_i d_i+a+b-2e_j
+          \ge qd+2(d-1)\ge(D+1)d-1 .
+\]
+The last inequality has slack \((q-D)d+d-1\), even when \(q=D\).
+Choose any \(c\) and \(d-c\) candidates on the respective shores.
+They are independent within each shore. In the graph induced on all
+candidates the replacement step of Section~\ref{sec:large}, with
+degree bound \(D\), makes their union independent without changing
+the two counts. This fixes color \(j\), including its matching.
+
+\paragraph{Balancing within the two shores.}
+Group the other colors by their assigned shore, putting one of the
+two colors with no edges in each group. A group of \(p\) colors
+therefore contains at most \(p-1\) original matchings. Keep these
+matchings in their current colors. At every vertex of the assigned
+shore still needing a color, add an edge to a private new leaf.
+Give all these disjoint edges the group's unused color. This is a
+proper edge coloring. Balance it within the group, including the new
+edges, and interpret each new edge as the color of its old endpoint.
+The number of objects in the group is the sum of its assigned
+targets, so all its resulting class sizes lie in \(\{s,s+1\}\).
+No conflict is possible across groups since the palettes are
+disjoint, and each group colors vertices of only one independent
+shore. Color \(j\) has remained fixed. This proves the assertion
+when \(u\ge s\).
+
+If \(v-u\le1\), then \(N\le Du+2u+1\le ku+1\), which gives \(s\le u\).
+Positive-degree regular bipartite graphs have equal shores by
+counting edges. For \(K_{u,v}\) with \(u>0\) we have \(v=D\) and
+\[
+              N=(D+2)u+D-u<(D+2)(u+1),
+\]
+so again \(s\le u\). In fact \(K_{r,r}\) has threshold exactly
+\(r+2\) for \(r\ge1\). In a total \((r+1)\)-coloring a color used
+on \(e\) edges would have to occur on \(r-e\) vertices of each
+shore, by counting stars. Any vertex color would then appear on
+adjacent vertices.
+
+\subsection{A smaller shore and reserved colors}\label{sec:smallshore}
+
+Now suppose \(u<s\) and let \(d=\max_{x\in P}d_G(x)\). Reserve
+\(z\in\{1,2\}\) colors for vertices of \(T\) only, requiring
+\(Q=k-z\ge\max\{D,d+1\}\). Write
+\[
+ u=Qt+b,\quad 0\le b<Q,\qquad M=\ceil{\frac{m+u}{Q}}\le u ,
+\]
+where \(m\le du\) gives the last inequality. The following conditions
+suffice, with the second required only if \(b>0\).
+\begin{equation}\label{eq:reserve}
+ \begin{aligned}
+       M+(d-1)t&\le zs,\\
+       M+(d-1)(t+1)&\le zs+(Q-b)(s-M).
+ \end{aligned}
+\end{equation}
+
+\paragraph{Proof of the criterion.}
+Partition \(P\) into \(t\) blocks of size \(Q\) and, if \(b>0\),
+one block of size \(b\). For each block put a new center on the
+opposite shore and join it to all vertices of the block. Its degree
+is at most \(Q\), the degrees on \(P\) are at most \(d+1\), and the
+original degrees on \(T\) have not changed. Color this augmented
+bipartite graph equitably on its edges with \(Q\) colors. Interpret
+the new edges as vertex colors on \(P\).
+
+Let \(p_i\) count the vertices of color \(i\) and \(w_i\) its total
+number of objects so far, for \(1\le i\le Q\). Each full center
+sees every color once, so
+\[
+ p_i\in\{t,t+1\},\qquad
+ \abs{\{i:p_i=t+1\}}=b,\qquad w_i\le M .
+\]
+Assign any list of final targets in \(\{s,s+1\}\) summing to \(N\).
+The \(Q\) old colors each need at least \(s-M\) more vertices, and
+the \(z\) reserved colors each need at least \(s\). These demands
+sum to \(v\).
+
+Let \(A_i\subseteq T\) consist of the vertices available for color
+\(i\). For a reserved color \(A_i=T\). For an old color, count one
+endpoint per edge of that color and all neighbors of its vertices
+in \(P\) to get
+\[
+                 \abs{T\setminus A_i}
+                 \le w_i-p_i+dp_i\le M+(d-1)p_i.
+\]
+We verify that the union of the available sets for any set of
+colors has cardinality at least their combined demand. This holds
+for the empty set and for every set containing a reserved color.
+For a set of old colors containing one with \(p_i=t\), that color
+alone excludes at most \(zs\) vertices by \eqref{eq:reserve}. The
+reserved colors outside the set need at least \(zs\) vertices.
+Otherwise a nonempty set of old colors uses only indices with
+\(p_i=t+1\). At least \(Q-b\) old colors also lie outside the set,
+so the outside demand is at least \(zs+(Q-b)(s-M)\). The second
+line of \eqref{eq:reserve} again bounds the number excluded from
+the union by the outside demand.
+
+Make one copy of each color for each place still required, joining
+each copy to the vertices of its available set. Any set of copies
+has at least its own cardinality in neighbors, by applying the union
+bound just proved to the distinct colors represented. To see Hall's
+conclusion directly, take a maximum matching. From an unmatched
+copy follow unmatched edges to \(T\) and matched edges back to
+copies. A reachable free vertex gives an augmenting path. Otherwise
+every neighbor of a reached copy is reached and is matched back to
+a reached copy. Since the starting copy is unmatched, the reached
+copies then have fewer neighbors than their number, a contradiction.
+Thus the matching fills every place and covers \(T\). As \(T\) is
+independent, the resulting coloring is proper.
+
+\paragraph{Applying the criterion.}
+When \(k\ge D+3\) or \(d<D\), take \(z=2\). Then \(Q\ge D\) and
+\(d-1\le Q-2\), including when \(k=D+2\) and \(Q=D\).
+The first left side of \eqref{eq:reserve} is at most
+\(u+(Q-2)t\le2u\). For the other use \(s-M\ge1\) to obtain
+\[
+ u+(Q-2)(t+1)=2u+Q-b-2t-2
+                    \le2s+(Q-b)(s-M).
+\]
+This proves the unconditional claim for \(k\ge D+3\) and the stated
+degree condition at \(D+2\).
+
+For \(k=D+2\) and \(d=D\) take \(z=1\), so \(Q=D+1\).
+Suppose \(u\le3\). If \(D\ge3\) then \(t=0\), \(b=u\). The first
+inequality holds since \(M<s\), and the second follows from
+\[
+             (Q-b+1)(s-M)\ge D+2-u\ge D-1 .
+\]
+If \(D=1\) the terms with \(d-1\) vanish. If \(D=2\) then \(t\le1\),
+so the first inequality follows from \(s-M\ge1\) and the second
+from \((Q-b+1)(s-M)\ge2\ge t+1\). This proves all assertions of
+Theorem~\ref{thm:bip}. \qed
+
+The test \eqref{eq:reserve} is sufficient only. For instance, label
+the two shores separately from zero, take \(u=4\), \(v=10\), and
+join each \(i\in P\) to \(i,i+1,i+2,i+3\) in \(T\). At \(k=6\)
+we have \(s=5\), \(Q=5\), \(M=4\), \(t=0\), \(b=4\) with one
+reserved color. The second inequality would require \(7\le6\).
+The finite checks in Section~\ref{sec:census} include an equitable
+six-coloring of this graph.
+
+\section{A forced profile for matchings of varying size}\label{sec:forced}
+
+In the cubic construction of Dantas et al.~\cite{Dantas}, every total
+four-coloring gives the three edges leaving a \(K_{2,3}\) block the
+same color. Cames van Batenburg et al.~\cite[Lemma 4 and Corollary 5]{Cames}
+use this constraint for general \(d\) when joining \(K_{d-1,d}\) blocks.
+In a total \((d+1)\)-coloring of a single block, the same color is
+missing at every terminal on the larger shore. We include the count
+of Hughes~\cite[Theorem 2.3(a)]{Hughes} to track the effect of pairing
+\(2j\) terminals within that block.
+
+\begin{proof}[Proof of Proposition~\ref{prop:profile}]
+Let \(P,T\) be the shores of \(K_{d-1,d}\) of sizes \(d-1,d\),
+respectively. Inserting the matching in \(T\) leaves the maximum
+degree equal to \(d\).
+
+In any total \((d+1)\)-coloring, every star at a vertex of \(P\)
+contains every color once. If a color occurs on \(a\) vertices of
+\(P\), it therefore occurs on exactly \(d-1-a\) crossing edges.
+When \(a>0\), adjacency excludes this color from all vertices of
+\(T\). When \(a=0\), the \(d-1\) crossing edges of this color are
+disjoint, leaving just one possible vertex of \(T\) for it.
+
+Consequently the \(d\) vertices of \(T\) need at least \(d\) colors
+absent from \(P\). Since \(P\) is nonempty, exactly one color occurs
+on \(P\). It occurs on no crossing edge. At each vertex of \(T\),
+the vertex and its \(d-1\) crossing edges account for all the other
+colors. Every added edge is thus forced to have the color of \(P\).
+That color has size \(d-1+j\), and each other color has one vertex
+and \(d-1\) edges, giving the asserted profile.
+
+Conversely, apply the cyclic rule of Cames van Batenburg
+et al.~\cite[Proposition 3]{Cames} to this block.
+Use color \(d\) on \(P\) and on the added matching.
+Label the vertices of \(T\) by \(t\in\mathbb Z/d\mathbb Z\), using
+their labels as their colors. Label \(P\) by the nonzero residues
+\(i\) and color the crossing edge \(it\) by \(i+t\pmod d\). The
+crossing colors are distinct at each endpoint and avoid its vertex
+color. The matching is proper because its ends have distinct labels.
+The star lower bound now gives \(\chi''(G_{d,j})=d+1\). The profile
+is equitable exactly when \(j\le2\).
+
+For \(d=6\) and \(j=3\) we recover Fu's 1994 graph~\cite{Fu} on
+eleven vertices, pictured in Sasaki~\cite[p.~56, Fig.~4.1]{Sasaki}.
+The forced sizes with seven colors are \(8,6,6,6,6,6,6\).
+The following matrix certifies the equitable upper bound of eight.
+Pair consecutive columns from left to right. The left column
+gives the vertex colors on \(P\), the top row those on \(T\), and
+the interior the colors of the crossing edges.
+\[
+ \begin{array}{c|rrrrrr}
+     &1&2&5&6&1&2\\ \hline
+ 0 &3&4&6&1&5&7\\
+ 7 &5&3&2&4&6&0\\
+ 0 &2&6&3&5&7&4\\
+ 3 &7&5&1&0&4&6\\
+ 4 &6&1&0&3&2&5
+ \end{array}
+\]
+Use colors \(0,7,3\) on the three added edges, respectively.
+The interior entries of each row and column are distinct and
+avoid their header. The sets of row and column headers are disjoint.
+Within each paired set of columns the headers differ, and the
+added edge color is absent from both columns including their headers.
+In color order \(0,\ldots,7\) the sizes are
+\((6,5,5,6,5,6,6,5)\), as required.
+\end{proof}
+
+\section{Two-color exchanges and their limitations}\label{sec:exchanges}
+
+\subsection{Alternating paths with private edges}
+
+Fix a total coloring and two colors \(i,j\). Write \(V_i=C_i\cap V(G)\).
+Temporarily disregard adjacency between original vertices. Retain
+the edges colored \(i\) or \(j\), and at every vertex of color \(i\)
+or \(j\) add a private leaf edge carrying its vertex color. The
+result is properly edge colored. Its edges represent all objects in
+\(C_i\cup C_j\), each exactly once.
+
+On each component the number of \(i\)-edges minus the number of
+\(j\)-edges is \(0,1\) or \(-1\). A component of positive excess
+is an odd path with both end edges colored \(i\). If it contains no
+private edge, switching on this path is a legal transfer of one
+unit from \(C_i\) to \(C_j\). In particular the absence of private
+edges from the component ensures that the switch respects incidences
+with all vertex colors. If it contains private edges, each is at
+an end and represents a vertex of color \(i\). The switch is legal
+exactly when none of these vertices has a neighbor of color \(j\).
+Indeed these are the only vertices changing color and they are
+pairwise nonadjacent.
+
+If there is no transfer on a path consisting entirely of original
+edges, each positive component can be charged to a distinct member
+of \(V_i\). Summing excesses gives
+\[
+                         \abs{C_i}-\abs{C_j}\le\abs{V_i}.
+\]
+Components of negative excess only decrease the sum. Even a legal
+unit transfer simply reverses the sign of a gap of one.
+
+For example, give the center of \(K_{1,3}\) color \(0\), its leaves
+color \(1\), and its edges colors \(2,3,4\). For \(i=1,j=0\)
+each leaf with its private edge is a positive component. Changing
+any one leaf to color \(0\) conflicts with the center. Thus even
+at \(k=D+2\), a positive path in the auxiliary graph may be blocked.
+The order of moves in Lemma~\ref{lem:fill} avoids this difficulty.
+Each move changes one vertex and the destination class can only
+shrink before the move is made.
+
+\subsection{A strict decrease need not be available}
+
+One can retain all conflicts by working directly in the total graph.
+Switching the colors on a whole connected component of the subgraph
+induced by two colors always preserves properness. Let their sizes
+be \(A\ge B\), and let \(c\) be the excess of the first color in
+the chosen component. The decrease in the sum of squared class
+sizes is
+\[
+              A^2+B^2-(A-c)^2-(B+c)^2=2c(A-B-c).
+\]
+A strict improvement therefore requires \(0<c<A-B\).
+
+Consider the connected graph on \(x,a,b,c,y\) with the following
+vertex and edge colors. The table lists all its edges.
+\[
+ \begin{array}{c@{\qquad}ccccc}
+ \toprule
+ \text{Vertex}&x&a&b&c&y\\
+ \text{Color}&0&1&1&1&4\\
+ \midrule
+ \text{Edge}&xa&xb&xc&ay&by\\
+ \text{Color}&2&3&4&3&2\\
+ \bottomrule
+ \end{array}
+\]
+Here \(D=3\), \(k=5\), and the class sizes are \((1,3,2,2,2)\).
+Only colors \(1\) and \(0\) differ in size by at least two. Their
+induced subgraph in the total graph is a single star, of excess
+two. Its switch leaves the sum of squares unchanged. Hence no
+single component switch decreases that sum.
+
+Nevertheless \(y\) is a singleton component for colors \(4,0\).
+Switch it to \(0\) to obtain sizes \((2,3,2,2,1)\) at the same sum
+of squares. Now \(a\) is a singleton component for colors \(1,4\).
+Switching it to \(4\) gives \((2,2,2,2,2)\). This example rules
+out a requirement of strict descent at each individual switch.
+It leaves open the effect of allowing neutral steps in general.
+
+\section{An exact census through eight vertices}\label{sec:census}
+
+Theorems~\ref{thm:general} and~\ref{thm:bip} and
+Proposition~\ref{prop:profile} require no computational search.
+Yin, Li, Dai and Hu~\cite{Yin} studied equitable total coloring of
+connected simple graphs through order eight with a heuristic
+algorithm. Our exact census compares the ordinary and equitable
+minima on all \(13{,}598\) nonisomorphic simple graphs of orders
+one through eight, including disconnected graphs. The program
+\texttt{verify.py} checks the number of labeled graphs represented
+at each order and certifies every negative decision by exhaustive
+search or the counting arguments below. A strict gap means
+\(\eqchi(G)>\chi''(G)\).
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Order & Graphs & Type 1 & Type 2 & Strict gaps\\
+\midrule
+\(1\) through \(7\) & \(1{,}252\) & \(1{,}202\) & \(50\) & \(0\)\\
+\(8\)               & \(12{,}346\)& \(12{,}279\)& \(67\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Through order seven the counts by order are
+\(1,2,4,11,34,156,1044\), with \(996\) connected and \(256\)
+disconnected graphs in all. For each of these graphs the full
+computation also checks equitable colorings for every integer from
+\(D+2\) through \(\max\{D+2,2D+1\}\), giving \(5{,}387\) witnesses.
+Section~\ref{sec:large} covers all larger palettes. The order-eight
+census concerns the minima only. Orders nine and ten are outside the
+census, so it does not establish minimality of Fu's eleven-vertex
+example~\cite{Fu}.
+
+\paragraph{Generation and coverage.}
+Starting with the empty graph, adjoin a vertex in every way that
+makes it a vertex of minimum degree. Deleting a minimum-degree
+vertex proves coverage by induction. To identify isomorphic copies,
+partition the vertices by their sorted lists of neighbor degrees
+and order the blocks lexicographically. Within a block minimize
+the binary adjacency row to previously ordered vertices, retaining
+all ties, and minimize the concatenation of the rows. Equal codes
+give an isomorphism, and the rule is invariant under relabeling.
+Twin choices have identical continuations and are counted with
+multiplicity. Two orders giving the minimum code differ by an
+automorphism, and every automorphism yields such an order from
+any one of them. The computation counts these orders and checks
+at each \(n\) that
+\[
+              \sum_{[G]}\frac{n!}{\abs{\operatorname{Aut}(G)}}
+                    =2^{\binom n2}.
+\]
+
+\paragraph{Searching and checking colorings.}
+The search chooses an uncolored object seeing the most distinct
+colors in the total graph. Unused colors are interchangeable, so
+only one new color need be tried at a time. When \(N=ks+r\) with
+\(0\le r<k\), the equitable search caps each class at \(s+1\)
+and allows at most \(r\) classes above \(s\). The final total then
+forces all sizes, including when \(r=0\). A separate incidence
+check verifies the colors and class sizes of the witnesses.
+
+At order eight, reaching a search limit triggers an exhaustive
+exact-cover search. Every class must be independent in \(T(G)\)
+and must meet every star of size \(k\), since that star sees all
+colors. The search enumerates such classes subject to the applicable
+size bounds and partitions the objects into them. In particular,
+when an equitable \((D+1)\)-coloring is absent, ordinary
+\((D+1)\)-colorability is ruled out separately before checking an
+equitable \((D+2)\)-coloring. A search limit never counts as a
+negative answer.
+
+\paragraph{Parity tests.}
+On an even clique \(K_n\), an ordinary total \(n\)-coloring would
+use each color at one vertex and require a perfect matching on the
+other \(n-1\) vertices, which is impossible. For odd order \(a\),
+label \(K_a\) by residues modulo \(a\), giving \(i\) color \(2i\)
+and edge \(ij\) color \(i+j\). Each star sees each color exactly once,
+and every color has one vertex and \((a-1)/2\) edges. Deleting one
+vertex and its incident edges removes one object of each color,
+giving the equitable construction for even order \(a-1\).
+
+For the dense order-eight test, suppose \(k=8\), \(m\ge26\), and
+fewer than four vertices are incident to missing edges. No three
+vertices can share a color, since that would require three missing
+edges. Two disjoint pairs of vertices repeating colors would require
+four endpoints of missing edges. Thus at least six colors occur on
+exactly one vertex each. For any such color its matching covers an
+even number of the other seven vertices. Consequently the color
+misses at least one star. But the total number of missing
+color--star incidences is
+\[
+                  \sum_v\bigl(8-1-d_G(v)\bigr)=56-2m\le4 .
+\]
+This contradicts the six required omissions even for ordinary total
+coloring.
+
+\paragraph{Further checks and their scope.}
+The program independently searches for both minima on the first
+cubic graph of order sixteen in Shimizu's collection~\cite{Shimizu},
+obtaining \((4,5)\). For Fu's 1994 graph \(G_{6,3}\)~\cite{Fu},
+depicted by Sasaki~\cite[p.~56, Fig.~4.1]{Sasaki}, the program
+checks the seven-color construction, the numerical forcing constraints
+and the displayed eight-color witness. The count in
+Section~\ref{sec:forced} rules out every equitable seven-coloring,
+completing the proof of the separation \((7,8)\).
+The program also tests the profile construction for \(2\le d\le32\)
+and every admissible \(j\), and checks the twenty individual component switches
+at the five-vertex coloring in Section~\ref{sec:exchanges}. A search
+for a new coloring after a stall supplies no assertion of a switch
+path from the initial coloring.
+
+The full run tests \(1{,}837\) bipartite constructions, including
+\(102\) genuine splits and \(109\) uses of one reserved color. It
+also tests the segment construction on \(K_{1,1,300}\) at \(k=597\)
+and exact quota rounding on six matchings with shared endpoints.
+The latter test concerns the rounding step alone.
+
+\paragraph{Polynomial checks.}
+For selected polynomial inequalities the program clears positive
+denominators and shifts the variables to start at zero. It checks \(188\)
+coefficients in the multivariate Newton basis
+\(\prod_i\binom{x_i}{j_i}\). By Pascal's identity these coefficients
+are the corresponding iterated forward differences at zero.
+Their nonnegativity certifies the listed inequalities on the
+nonnegative integer grid.
+
+For the crossing bound in Section~\ref{sec:largeshore}, write
+\(d=1+a\) and \(q=D+b\) with local parameters \(a,b\ge0\).
+The slack \(qd+2(d-1)-((D+1)d-1)\) is \(a+b+ab\).
+For the two bounds with \(z=2\) in Section~\ref{sec:smallshore},
+write \(Q=b+c+1\), \(u=Qt+b\) and \(s=u+1+w\), where \(b\)
+is now the remainder and \(t,b,c,w\ge0\). Using \(M\le u\),
+\(d-1\le Q-2\) and \(s-M\ge1\), the respective slacks in
+\eqref{eq:reserve} are bounded below by
+\[
+ u-(Q-2)t \qquad\text{and}\qquad
+ u+2(1+w)+(Q-b)-(Q-2)(t+1).
+\]
+These substitutions allow \(q=D\) and \(Q=D\), respectively.
+Other finite parameter tests check particular instances.
+The \(33\) negative controls include invalid
+colorings, illegal switches, inconsistent quotas and impossible
+matching demands.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Adauto}
+M. Adauto, C. de Figueiredo, D. Sasaki and R. Schneider,
+Order 14 is the largest order for which every 4-total coloring of
+every cubic graph is equitable, preprint, 2026.
+\href{https://arxiv.org/abs/2609.05259}{arXiv:2609.05259}.
+
+\bibitem{Arevalo}
+F. Arevalo,
+\href{https://fabianarevalo.com/equitable-total-colorings}{Sixteen
+vertices are enough to colour unevenly}, computational note,
+8 September 2026.
+
+\bibitem{Cames}
+W. Cames van Batenburg, J. Goedgebeur, G. Mazzuoccolo and P. Negrini,
+Counterexamples to the List Total Colouring Conjecture from any
+regular graph, preprint, November 2026.
+\href{https://arxiv.org/abs/2611.37707}{arXiv:2611.37707}.
+
+\bibitem{Dantas}
+S. Dantas, C. M. H. de Figueiredo, G. Mazzuoccolo, M. Preissmann,
+V. F. dos Santos and D. Sasaki, On the equitable total chromatic
+number of cubic graphs, \emph{Discrete Appl. Math.} \textbf{209}
+(2016), 84--91. \doi{10.1016/j.dam.2015.10.013}.
+
+\bibitem{DeBiasio}
+L. DeBiasio, A shortcut to the Hajnal--Szemer\'edi theorem,
+preprint, 2026.
+\href{https://arxiv.org/abs/2612.15724}{arXiv:2612.15724}.
+
+\bibitem{Fu}
+H.-L. Fu, Some results on equalized total coloring,
+\emph{Congr. Numer.} \textbf{102} (1994), 111--119.
+
+\bibitem{Gui}
+H. Gui, W. Wang, Y. Wang and Z. Zhang, Equitable total-coloring of
+subcubic graphs, \emph{Discrete Appl. Math.} \textbf{184} (2015),
+167--170. \doi{10.1016/j.dam.2014.11.014}.
+
+\bibitem{HS}
+A. Hajnal and E. Szemer\'edi, Proof of a conjecture of P. Erd\H{o}s,
+in \emph{Combinatorial Theory and Its Applications, II},
+Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland,
+1970, 601--623.
+
+\bibitem{Hughes}
+T. B. Hughes, Partial results on total coloring: M\"obius ladders,
+prisms, dense bipartite graphs, and separating families,
+\href{https://github.com/mathdiscoveries/vizing-total-coloring}{GitHub repository},
+2026. See
+\href{https://github.com/mathdiscoveries/vizing-total-coloring/blob/main/VizingTotal/DeltaSeparation.lean}{Theorem 2.3(a)}.
+
+\bibitem{KK}
+H. A. Kierstead and A. V. Kostochka,
+A short proof of the Hajnal--Szemer\'edi theorem on equitable colouring,
+\emph{Combin. Probab. Comput.} \textbf{17} (2008), no.~2, 265--270.
+\doi{10.1017/S0963548307008619}.
+
+\bibitem{Ma}
+G. Ma and M. Ma, The equitable total chromatic number of some join
+graphs, \emph{Open J. Appl. Sci.} \textbf{2} (2012), no.~4B,
+96--99. \doi{10.4236/ojapps.2012.24B023}.
+
+\bibitem{MR}
+M. Molloy and B. Reed, A bound on the total chromatic number,
+\emph{Combinatorica} \textbf{18} (1998), no.~2, 241--280.
+\doi{10.1007/PL00009820}.
+
+\bibitem{Sasaki}
+D. Sasaki de Souza Pereira,
+\emph{Sobre colora\c{c}\~ao total de grafos c\'ubicos},
+Ph.D. thesis, COPPE/UFRJ, Rio de Janeiro, 2013.
+\href{https://pesc.coppe.ufrj.br/uploadfile/1384267289.pdf\#page=69}{Fig.~4.1, p.~56}.
+
+\bibitem{Shimizu}
+H. Shimizu, A Type 1 cubic graph of order 16 with no equitable
+4-total coloring,
+\href{https://github.com/yygotm/equitable-total-cubic-16}{GitHub
+repository \texttt{yygotm/equitable-total-cubic-16}}, 2026.
+
+\bibitem{Tong}
+C. Tong, X. Lin, Y. Yang and Z. Li, Equitable total coloring of
+\(C_m\mathbin{\square}C_n\), \emph{Discrete Appl. Math.}
+\textbf{157} (2009), no.~4, 596--601.
+\doi{10.1016/j.dam.2008.08.030}.
+
+\bibitem{Vizing}
+V. G. Vizing, On an estimate of the chromatic class of a \(p\)-graph,
+\emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+
+\bibitem{Wang}
+W.-F. Wang, Equitable total coloring of graphs with maximum degree 3,
+\emph{Graphs Combin.} \textbf{18} (2002), no.~3, 677--685.
+\doi{10.1007/s003730200051}.
+
+\bibitem{Yin}
+B. Yin, J. Li, S. Dai and T. Hu, Normal equitable total coloring
+algorithm of random graphs, \emph{Journal of Computer Applications}
+\textbf{35} (2015), no.~8, 2140--2146.\newline
+\doi{10.11772/j.issn.1001-9081.2015.08.2140}.
+
+\end{thebibliography}
+\end{document}

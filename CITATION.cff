@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint using the preferred citation."
+title: "Equitable total coloring with a sublinear additive term"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/zxcipo753/equitable-total-coloring-sublinear-threshold"
+keywords:
+  - equitable total coloring
+  - equitable total chromatic threshold
+  - bipartite graphs
+  - edge coloring
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Equitable total coloring with a sublinear additive term"
+  abstract: >-
+    Every simple graph of maximum degree D admits an equitable total coloring
+    for every positive integer k ≥ D + 128⌈√D⌉. Given a proper vertex coloring
+    with b colors, every k ≥ D + 260 + 12b also suffices. Bipartite graphs
+    admit all k ≥ D + 3. We determine the class sizes in every optimal total
+    coloring of K_{d−1,d} with a matching added inside the larger shore.
+    For the eleven-vertex example of H.-L. Fu (1994) with ordinary and
+    equitable minima 7 and 8, we give an explicit equitable eight-coloring.
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-released: "2026-12-12"
+  version: "1.0.0"
+  license: MIT
+  url: "https://github.com/zxcipo753/equitable-total-coloring-sublinear-threshold"
